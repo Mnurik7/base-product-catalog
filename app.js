@@ -27,6 +27,7 @@ const products = [
   const sortEl = document.getElementById("sort");
   const resetEl = document.getElementById("reset");
   const emptyEl = document.getElementById("empty");
+  const resultsCountEl = document.getElementById("results-count");
   
   // --- ЛОГИКА ---
   
@@ -73,6 +74,7 @@ const products = [
   
   function render() {
     applyFilters();
+    resultsCountEl.textContent = `Найдено товаров: ${filteredProducts.length}`;
   
     productsEl.innerHTML = "";
   
