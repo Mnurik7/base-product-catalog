@@ -21,6 +21,8 @@ const products = [
   // --- DOM ---
   const productsEl = document.getElementById("products");
   const searchEl = document.getElementById("search");
+  const minPriceEl = document.getElementById("min-price");
+  const maxPriceEl = document.getElementById("max-price");
   const categoryEl = document.getElementById("category");
   const sortEl = document.getElementById("sort");
   const resetEl = document.getElementById("reset");
@@ -45,11 +47,15 @@ const products = [
   function applyFilters() {
     const query = searchEl.value.toLowerCase();
     const category = categoryEl.value;
+    const minPrice = Number(minPriceEl.value) || 0;
+    const maxPrice = Number(maxPriceEl.value) || Number.POSITIVE_INFINITY;
   
-    // фильтр по названию и категории
+    // фильтр по названию, категории и диапазону цен
     filteredProducts = products.filter(p =>
       p.title.toLowerCase().includes(query) &&
-      (category === "" || p.category === category)
+      (category === "" || p.category === category) &&
+      p.price >= minPrice &&
+      p.price <= maxPrice
     );
   
     const sort = sortEl.value;
@@ -99,10 +105,14 @@ const products = [
   
   // --- СОБЫТИЯ ---
   searchEl.addEventListener("input", render);
+  minPriceEl.addEventListener("input", render);
+  maxPriceEl.addEventListener("input", render);
   categoryEl.addEventListener("change", render);
   sortEl.addEventListener("change", render);
   resetEl.addEventListener("click", () => {
     searchEl.value = "";
+    minPriceEl.value = "";
+    maxPriceEl.value = "";
     categoryEl.value = "";
     sortEl.value = "";
     render();
