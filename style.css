@@ -1,0 +1,159 @@
+:root {
+    --bg: #0f172a;
+    --card: rgba(255, 255, 255, 0.05);
+    --text: #e2e8f0;
+    --accent: #38bdf8;
+    --border: rgba(255,255,255,0.1);
+  }
+  
+  * {
+    box-sizing: border-box;
+  }
+  
+  body {
+    margin: 0;
+    font-family: Inter, sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: var(--text);
+  }
+  
+  /* контейнер */
+  .container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+  }
+  
+  /* header */
+  .header {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 25px;
+  }
+  
+  h1 {
+    font-size: 28px;
+  }
+  
+  /* controls */
+  .controls {
+    display: flex;
+    gap: 10px;
+  }
+  
+  input, select {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: white;
+    outline: none;
+    backdrop-filter: blur(10px);
+  }
+  
+  input::placeholder {
+    color: #94a3b8;
+  }
+  
+  /* grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  
+  /* card */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    backdrop-filter: blur(12px);
+    transition: 0.3s;
+    position: relative;
+  }
+  
+  .card:hover {
+    transform: translateY(-5px) scale(1.02);
+    border-color: var(--accent);
+  }
+  
+  /* title */
+  .title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  
+  /* category */
+  .category {
+    font-size: 12px;
+    color: #94a3b8;
+    margin-bottom: 10px;
+  }
+  
+  /* price */
+  .price {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  
+  /* button */
+  .card button {
+    width: 100%;
+    padding: 8px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    background: rgba(255,255,255,0.08);
+    color: white;
+    transition: 0.2s;
+  }
+  
+  .card button:hover {
+    background: rgba(255,255,255,0.15);
+  }
+
+  #reset {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  #reset:hover {
+    background: rgba(255,255,255,0.15);
+  }
+  
+  .favorite {
+    background: var(--accent);
+    color: black;
+  }
+  
+  /* empty */
+  .empty {
+    text-align: center;
+    margin-top: 30px;
+    color: #94a3b8;
+  }
+
+  .hidden {
+    display: none;
+  }
+  
+  /* 📱 mobile */
+  @media (max-width: 768px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  
+    .controls {
+      flex-direction: column;
+    }
+  }
