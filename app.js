@@ -25,6 +25,7 @@ const products = [
   const maxPriceEl = document.getElementById("max-price");
   const categoryEl = document.getElementById("category");
   const sortEl = document.getElementById("sort");
+  const favoritesOnlyEl = document.getElementById("favorites-only");
   const resetEl = document.getElementById("reset");
   const emptyEl = document.getElementById("empty");
   const resultsCountEl = document.getElementById("results-count");
@@ -50,13 +51,15 @@ const products = [
     const category = categoryEl.value;
     const minPrice = Number(minPriceEl.value) || 0;
     const maxPrice = Number(maxPriceEl.value) || Number.POSITIVE_INFINITY;
+    const favoritesOnly = favoritesOnlyEl.checked;
   
     // фильтр по названию, категории и диапазону цен
     filteredProducts = products.filter(p =>
       p.title.toLowerCase().includes(query) &&
       (category === "" || p.category === category) &&
       p.price >= minPrice &&
-      p.price <= maxPrice
+      p.price <= maxPrice &&
+      (!favoritesOnly || favorites.includes(p.id))
     );
   
     const sort = sortEl.value;
@@ -111,12 +114,14 @@ const products = [
   maxPriceEl.addEventListener("input", render);
   categoryEl.addEventListener("change", render);
   sortEl.addEventListener("change", render);
+  favoritesOnlyEl.addEventListener("change", render);
   resetEl.addEventListener("click", () => {
     searchEl.value = "";
     minPriceEl.value = "";
     maxPriceEl.value = "";
     categoryEl.value = "";
     sortEl.value = "";
+    favoritesOnlyEl.checked = false;
     render();
   });
   

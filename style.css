@@ -136,6 +136,18 @@
   #reset:hover {
     background: rgba(255,255,255,0.15);
   }
+
+  .favorites-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    color: #e2e8f0;
+  }
+
+  .favorites-toggle input {
+    accent-color: var(--accent);
+  }
   
   .favorite {
     background: var(--accent);
