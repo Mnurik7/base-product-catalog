@@ -61,3 +61,7 @@
   - применение фильтров и сортировки;
   - рендер карточек;
   - сохранение избранного в `localStorage`.
+
+![WhatsApp Image 2026-03-31 at 15 38 18](https://github.com/user-attachments/assets/71ac3b05-dbab-41e4-b262-4354e5a98928)
+![WhatsApp Image 2026-03-31 at 15 38 18 (1)](https://github.com/user-attachments/assets/3a905fcb-115c-4a4b-85db-58344bf1d511)
+![WhatsApp Image 2026-03-31 at 15 38 18 (2)](https://github.com/user-attachments/assets/d79a34b7-1738-4a47-9288-78c24137f6b8)
